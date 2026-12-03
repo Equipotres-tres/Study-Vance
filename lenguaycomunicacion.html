@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <title>Lengua y Comunicación-StudyVance</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='estilos.css')}}">
+</head>
+
+<body>
+    <!--encabezado-->
+    <header class="encabezado">
+        <div class="logo">
+            <img src="{{ url_for('static',filename='logo.png') }}" alt="Logo de la pagina">
+
+        </div>
+        
+        <div class="titulos">
+            <h1>Study Vance</h1>
+            <p>
+                Lengua y Comunicacíon-Nivel Bachillerato
+            </p>
+            <p>
+                Aprende,comprende y aplica tus conocimientos
+            </p>
+
+        </div>
+
+    </header>
+
+    <main>
+        <section class="contenido-meteria">
+            <!--Regresar-->
+            <a href="{{ url_for('index')}}" class="navegacion">
+                🏠Regresar al menú
+            </a>
+            <br>
+            
+
+             <!-- Navegación entre materias -->
+<div class="navegacion-materias">
+
+    <a href="{{ url_for('matematicas')}}" class="navegacion" onclick="saludar_1()">Matemáticas</a> 
+    <br>
+    <a href="{{ url_for('filosofia')}}" class="navegacion" onclick="saludar_3()">Filosofía</a> 
+    <br>
+    <a href="{{ url_for('cienciasnaturales')}}" class="navegacion" onclick="saludar_4()">Ciencias Naturales</a>
+</div>
+<br><br><br>
+             <!--Introduccion-->
+            <h2 class="titulo-materia">Lengua y Comunicación</h2>
+            <br>
+            <p>
+               En esta sección encontrarás información sobre temas importantes de Lengua y Comunicación
+                a nivel bachillerato. Cada tema te ayudará a comprender mejor lo que buscas y lo que deseas 
+                encontrar. Nunca dejes de preguntarte y mira más allá de lo que ahora puedes saber.
+            </p>
+            <div class="cajones-materias">
+            <!--   Tema 1   -->
+               <article class="cajon-materia">
+                <details {% if act1 %}open{% endif %}>   <!--details es para que la informacion sea despegable-->
+                
+                    <summary>  <!--lo que permite ver informacion-->
+                        <div class="imagen-cajon">
+                    <img src="{{ url_for('static',filename='tipos.png')}}" alt="Tipos de texto">
+                        </div>
+                        <h3>Tipos de textos</h3>
+                        <span>Ver Información</span>
+                    </summary>
+                    <div class="informacion-tema"></div>
+                    <br><br><br>
+                    <h3>¿Qué son los tipos de textos?</h3>
+                
+                <p>
+                    Los tipos de textos son las diferentes formas en las que se organiza y presenta la 
+                    información para comunicar un mensaje. Cada texto tiene una estructura, características y 
+                    objetivos particulares. Algunos sirven para informar, otros para contar historias, describir lugares,
+                     explicar conocimientos o defender una opinión.
+                </p>
+                <br><br><br><br>
+                <h4>Características:</h4>
+                <p>
+                    Las características de un texto dependen de su propósito comunicativo. Sin embargo, la mayoría de los
+                     textos bien elaborados presentan las siguientes cualidades:
+                </p>
+                <p><h5>Cohesión: </h5>
+                     Las palabras y oraciones se conectan correctamente.
+                </p>
+                <p><h5>Adecuación:</h5>
+                     El lenguaje se adapta al propósito, al público y a la situación.
+                </p>
+                <p><h5>Claridad:</h5>
+                     El mensaje se comprende con facilidad.
+                </p>
+                <p><h5>Organización:</h5>
+                     La información se presenta en un orden lógico.
+                </p>
+                <br><br><br><br>
+                <h3>Principales tipos de textos:</h3>
+                
+                <p><h4>Texto narrativo</h4>
+                    El texto narrativo cuenta una serie de acontecimientos reales o imaginarios
+                     que les suceden a determinados personajes en un tiempo y lugar.Su finalidad principal es
+                      relatar una historia. Puede narrarse en primera persona, cuando quien cuenta participa en los 
+                      acontecimientos, o en tercera persona, cuando el narrador cuenta lo que sucede a otros personajes.
+                </p>
+                <h5>Ejemplos de ello:</h5>
+                <p>
+                     Cuentos, novelas, leyendas, fábulas y relatos históricos.
+                </p>
+                <br><br><br>
+                <p><h4>Texto descriptivo</h4>
+                    El texto descriptivo explica detalladamente cómo es una persona, un animal, 
+                    un objeto, un lugar o una situación. Su propósito es que el lector pueda imaginar 
+                    aquello que se describe.Utiliza adjetivos, comparaciones y expresiones que indican
+                     características físicas, cualidades, colores, tamaños y sensaciones.
+                </p>
+                <h5>Ejemplo de ello:</h5>
+                <p>
+                     Descripciones de personas, paisajes, animales, edificios y objetos.
+                </p>
+                <br><br><br>
+                <p><h4>Texto expositivo</h4>
+                    El texto expositivo tiene como finalidad explicar un tema y proporcionar 
+                    información para que el lector comprenda un concepto, proceso o fenómeno.Se 
+                     utiliza frecuentemente en el ámbito escolar y científico porque presenta 
+                     conocimientos de manera ordenada.
+                </p>
+                <h5>Ejemplo de ello:</h5>
+                <p>
+                    Libros de texto, enciclopedias, artículos científicos y materiales educativos.
+                </p>
+                <br><br><br>
+                <p><h4>Texto argumentativo</h4>
+                    El texto argumentativo busca defender una postura o convencer al lector mediante
+                     razones, ejemplos, evidencias y explicaciones.Es importante distinguir entre una
+                      opinión y un argumento: una opinión expresa lo que una persona piensa, mientras 
+                      que un argumento proporciona razones para justificar esa idea.
+                </p>
+                <h5>Ejemplo de ello:</h5>
+                <p>: Ensayos, artículos de opinión, discursos y debates escritos.
+                </p>
+                <br><br><br>
+                <p><h4>Texto informativo</h4>
+                    El texto informativo comunica hechos, acontecimientos o datos
+                     de interés para que las personas conozcan una situación.Su objetivo 
+                     principal es transmitir información comprensible. Cuando se trata de noticias, 
+                     debe distinguir los hechos comprobados de las opiniones.
+                </p>
+                <h5>Ejemplo de ello:</h5>
+                <p>
+                    Noticias, reportajes informativos, comunicados y notas periodísticas.
+                </p>
+                <br><br><br>
+                <p><h4>Texto instructivo</h4>
+                    El texto instructivo proporciona indicaciones para realizar una
+                     actividad, elaborar un producto o seguir un procedimiento.Su finalidad 
+                     es orientar al lector para que complete una tarea de manera ordenada.
+                </p>
+                <h5>Ejemplo de ello:</h5>
+                <p>
+                    Recetas, manuales, reglamentos e instrucciones de uso.
+                </p>
+                <br><br><br>
+                <p><h4>Texto literario</h4>
+                    El texto literario utiliza el lenguaje de manera artística y 
+                    creativa para expresar sentimientos, representar experiencias o desarrollar
+                     historias reales o imaginarias.Puede emplear recursos literarios para producir 
+                     emociones, crear imágenes mentales y transmitir diferentes interpretaciones.
+                </p>
+                <h5>Ejemplo de ello:</h5>
+                <p>
+                     Poemas, cuentos, novelas, leyendas y obras de teatro.
+                </p>
+                <br> <br><br>
+                <h4>Conoce mas acerca de : </h4>
+                <div class="video-cajon">
+                        <video controls>
+                            <source src="{{ url_for('static',filename='tipos_de_texto.png.mp4')}}" type="video/mp4">
+                        </video>
+                </div>
+
+                <!-- === ACTIVIDAD: Tipos de Textos === -->
+<div style="background:#e8f4fd; padding:15px; border-radius:8px; margin-top:20px;">
+    <h4>📝 Actividad</h4>
+
+    {% if act1 %} <!--es una condicional para mostrar la actividad-->
+    <div id="resultado-tipos-textos"> <div>
+        <p><strong>Calificación: {{ nota1 }}/100</strong></p>
+
+        <p style="background:#e8f5e9; padding:12px; border-radius:8px; text-align:center; font-weight:bold;">
+        {{ mensaje }}
+        </p>
+
+        <p>1. Tu respuesta: {{ act1.p1[0] }} — {{ act1.p1[1] }}</p>
+        <p>2. Tu respuesta: {{ act1.p2[0] }} — {{ act1.p2[1] }}</p>
+        <a href="{{ url_for('actividad_tipos_textos') }}" style="color:#0066cc;"><button>Volver a intentar</button></a>
+    {% else %}
+        <form action="{{ url_for('actividad_tipos_textos') }}" method="POST">
+            <p><strong>1.</strong> ¿Qué tipo de texto tiene como finalidad explicar un tema y proporcionar información?</p>
+            <label><input type="radio" name="p1" value="a" required> a) Texto narrativo</label><br>
+            <label><input type="radio" name="p1" value="b"> b) Texto descriptivo</label><br>
+            <label><input type="radio" name="p1" value="c"> c) Texto expositivo</label><br>
+            <label><input type="radio" name="p1" value="d"> d) Texto literario</label><br><br>
+            
+            <p><strong>2.</strong> ¿Qué tipo de texto busca defender una postura y convencer al lector?</p>
+            <!--label abre el input para que el usuario pueda ingresar sus respuestas-->
+            <!--type radio son los botones para una opcion unica-->
+            <!--value es lo que se guarda en este caso la respuesta-->
+            <label><input type="radio" name="p2" value="a" required> a) Texto informativo</label><br>
+            <label><input type="radio" name="p2" value="b"> b) Texto argumentativo</label><br>
+            <label><input type="radio" name="p2" value="c"> c) Texto instructivo</label><br>
+            <label><input type="radio" name="p2" value="d"> d) Texto narrativo</label><br><br>
+            
+            <button type="submit" style="background:#0066cc; color:white; border:none; padding:8px 16px; border-radius:4px; cursor:pointer;">✅ Calificar</button>
+        </form>
+    {% endif %}
+</div>
+
+                </details>
+               </article>
+
+                <!--Tema dos-->
+                <article class="cajon-materia">
+                    <details {% if act2 %}open{% endif %}>
+                    
+                        <summary>
+                            <div class="imagen-cajon">
+                    <img src="{{ url_for('static',filename='lenguaje.png')}}" alt="Lenguaje y Gramatica">
+                            </div>
+                            <h3>LENGUAJE Y GRAMÁTICA</h3>
+                            <span>Ver Información</span>
+                        </summary>
+                        <div class="informacion-tema"></div>
+                        <br><br>
+                <h4>¿Qué es el lenguaje?</h4>
+                <p>
+                    El lenguaje es la capacidad humana de comunicar pensamientos, sentimientos, necesidades
+                     e ideas mediante signos. Puede manifestarse a través de palabras habladas o escritas, 
+                     gestos y otros recursos de comunicación.Gracias al lenguaje, las personas pueden compartir 
+                     conocimientos, establecer relaciones sociales, expresar emociones y transmitir la cultura de
+                      una generación a otra.Existen distintas formas de lenguaje, como el oral, el escrito, el 
+                      corporal y el visual.
+                </p>
+                <br><br><br><br>
+                <h4>¿Qué es la gramática?</h4>
+                <p>
+                    La gramática es el conjunto de reglas y principios que explican cómo se organizán
+                     las palabras para formar expresiones y oraciones.Su conocimiento permite construir
+                      mensajes comprensibles, reconocer las funciones de las palabras y mejorar la escritura.
+                </p>
+                <br><br><br>
+                <h3>Elementos principales del lenguaje y la gramática</h3>
+                <br><br><br>
+                <p><h4>Sustantivos:</h4>
+                    Los sustantivos son palabras que nombran personas, animales, lugares,
+                     objetos, sentimientos o ideas.
+                </p>
+                <br><br><br><br>
+                <h4>Tipos de sustantivos:</h4>
+                <p>Propios: Identifican de manera particular a una persona o lugar. </p>
+                <p>Comunes: Nombran seres u objetos en general.</p>
+                <p>Concretos: Se refieren a seres u objetos que podemos percibir mediante los sentidos.</p>
+                <p>Abstractos: Nombran ideas, sentimientos o cualidades. </p>
+                <p>Colectivos: En singular nombran un conjunto</p>
+                <br><br><br>
+                <p><h4>Verbos:</h4>
+                    Los verbos expresan acciones, estados o procesos. Son fundamentales para
+                     comunicar lo que ocurre y pueden variar según la persona, el número, el tiempo y el modo.
+                </p>
+                <h4>Ejemplos:</h4>
+                <p>Correr,estudiar,pensar,dormir,aprender.</p>
+                <br><br><br>
+                <p><h4>Adjetivos</h4>
+                    Los adjetivos son palabras que expresan características 
+                    o cualidades de los sustantivos y permiten describirlos con mayor precisión,
+                     ayudan a enriquecer las descripciones y evitan que los mensajes sean demasiado generales.
+                </p>
+                <h4>Ejemplos:</h4>
+                <p>Casa grande, perro pequeño,alumna responsable,día soleado.</p>
+                <br><br><br>
+                <p><h4>Adverbios</h4>
+                    Los adverbios modifican el significado de un verbo, un adjetivo u 
+                    otro adverbio. Pueden indicar circunstancias como tiempo, lugar, modo o cantidad.
+                </p>
+                <h4>Ejemplos:</h4>
+                <p>Tiempo: Hoy, ayer, mañana.</p>
+                <p>Lugar: Aquí, allá, cerca.</p>
+                <p>Modo: Bien, mal, rápidamente.</p>
+                <p>Cantidad: Mucho, poco, bastante.</p>
+                <p>Afirmación: Sí, ciertamente.</p>
+                <p>Negación: No, nunca, tampoco</p>
+                <br><br><br>
+                <p><h4>Pronombres</h4>
+                    Los pronombres son palabras que pueden 
+                    sustituir a los sustantivos para evitar repeticiones y facilitar la comunicación.
+                </p>
+                <h4>Ejemplos:</h4>
+                <p>Personales: yo, tú, él, ella, nosotros y ellos.</p>
+                <p>Posesivos: mío, tuyo, suyo y nuestro.</p>
+                <p>Demostrativos: este, esa, aquello.</p>
+                <p>Indefinidos: alguien, nadie, algunos.</p>
+                <br><br><br>
+                <p><h4>Preposiciones</h4>
+                    Las preposiciones son palabras que relacionan elementos dentro de una 
+                    oración y ayudan a expresar relaciones de lugar, tiempo, dirección, causa, finalidad y otros significados.
+                </p>
+                <h4>Ejemplos:</h4>
+                <p>a, ante, bajo, cabe, con, contra, de, </p>
+                <p>desde, durante, en, entre, hacia, hasta, </p>
+                <p>mediante, para, por, según, sin, sobre y tras.</p>
+                <br><br><br>
+                <p><h4>Sujeto y predicado</h4>
+                    Las oraciones suelen organizarse alrededor de un sujeto y un predicado.
+                </p>
+                <p>
+                    Sujeto: Es aquello de lo que se dice algo. Su núcleo suele ser un sustantivo o pronombre.
+                </p>
+                <p>
+                    Predicado: Es lo que se dice del sujeto. Su núcleo suele ser un verbo conjugado.
+                </p>
+                <br><br><br>
+                <p><h4>Oraciones simples y compuestas</h4>
+                    Las oraciones permiten expresar ideas completas y pueden clasificarse según su estructura.
+                </p>
+                <p>
+                    Oración simple: Tiene un solo verbo conjugado como núcleo de la predicación.
+                </p>
+                <p>
+                    Oración compuesta: Contiene dos o más proposiciones relacionadas entre sí.
+                    Las oraciones compuestas pueden relacionarse mediante:
+                </p>
+                <p>
+                    Coordinación: Las proposiciones tienen una relación de igualdad sintáctica.
+                </p>
+                <p>
+                    Subordinación: Una proposición depende sintácticamente de otra. 
+                </p>
+                <br><br><br>
+                <p><h4>Sinónimos y antónimos</h4>
+                    Los sinónimos son palabras con significados iguales o 
+                    semejantes, mientras que los antónimos expresan significados opuestos.
+                </p>
+                <p>
+                    El uso de sinónimos permite evitar repeticiones, mientras 
+                    que los antónimos ayudan a expresar diferencias y contrastes.
+                </p>
+                <br><br><br>
+                <p><h4>Ortografía y acentuación</h4>
+                    La ortografía establece las normas para escribir correctamente las palabras
+                     y utilizar los signos de puntuación.
+                </p>
+                <p>
+                    La acentuación permite identificar la sílaba tónica y determinar cuándo una palabra lleva tilde.
+                </p>
+                <h4>Se clasifican en:</h4>
+                <p>
+                    Agudas: Tienen la sílaba tónica en la última sílaba. Llevan tilde cuando terminan en vocal, «n» o «s».
+                </p>
+                <p>
+                    Graves o llanas: Tienen la sílaba tónica en la penúltima sílaba. Llevan tilde cuando no terminan en vocal, «n» o «s». 
+                </p>
+                <p>
+                    Esdrújulas: Tienen la sílaba tónica en la antepenúltima sílaba y siempre llevan tilde.
+                </p>
+                <p>
+                    Sobresdrújulas: Tienen la sílaba tónica antes de la antepenúltima sílaba y generalmente llevan tilde. 
+                </p>
+                <br><br><br><br>
+                <h3>Importancia del lenguaje y la gramática</h3>
+                <p>
+                    El lenguaje y la gramática permiten expresar ideas de manera clara, comprender mensajes, mejorar
+                     la redacción y comunicarse correctamente en diferentes contextos. Estas habilidades son esenciales 
+                     para realizar trabajos académicos, presentar exposiciones, escribir ensayos y participar en conversaciones.
+                </p>
+                <br><br>
+                <h4>Conoce mas acerca de: </h4>
+                 <div class="video-cajon">
+                        <video controls>
+                            <source src="{{ url_for('static',filename='gramatica.png.mp4')}}" type="video/mp4">
+                        </video>
+                    </div>
+                    <!-- === ACTIVIDAD: Lenguaje y Gramática === -->
+<div style="background:#fef4e8; padding:15px; border-radius:8px; margin-top:20px;">
+    <h4>📝 Actividad</h4>
+    
+    {% if act2 %}
+    <div id="resultado-lenguaje-gramatica"></div>
+        <p><strong>Calificación: {{ nota2 }}/100</strong></p>
+
+        <p style="background:#e8f5e9; padding:12px; border-radius:8px; text-align:center; font-weight:bold;">
+        {{ mensaje }}
+        </p>
+
+        <p>1. Tu respuesta: {{ act2.p1[0] }} — {{ act2.p1[1] }}</p>
+        <p>2. Tu respuesta: {{ act2.p2[0] }} — {{ act2.p2[1] }}</p>
+        <a href="{{ url_for('actividad_lenguaje_gramatica') }}" style="color:#e67700;"><button>Volver a intentar</button></a>
+    {% else %}
+        <form action="{{ url_for('actividad_lenguaje_gramatica') }}" method="POST">
+            <p><strong>1.</strong> ¿Conjunto de reglas que explican cómo se organizan las palabras en oraciones?</p>
+            <label><input type="radio" name="p1" value="a" required> a) Lenguaje</label><br>
+            <label><input type="radio" name="p1" value="b"> b) Gramática</label><br>
+            <label><input type="radio" name="p1" value="c"> c) Comunicación</label><br>
+            <label><input type="radio" name="p1" value="d"> d) Ortografía</label><br><br>
+            
+            <p><strong>2.</strong> ¿Qué palabra expresa acciones, estados o procesos?</p>
+            <label><input type="radio" name="p2" value="a" required> a) Verbo</label><br>
+            <label><input type="radio" name="p2" value="b"> b) Sustantivo</label><br>
+            <label><input type="radio" name="p2" value="c"> c) Adjetivo</label><br>
+            <label><input type="radio" name="p2" value="d"> d) Adverbio</label><br><br>
+            
+            <button type="submit" style="background:#e67700; color:white; border:none; padding:8px 16px; border-radius:4px; cursor:pointer;">✅ Calificar</button>
+        </form>
+    {% endif %}
+</div>
+                    </details>
+                </article>
+
+                <!--Tema tres-->
+                <article class="cajon-materia">
+                    <details {% if act3 %}open{% endif %}>
+                
+                        <summary>
+                    
+                            <div class="imagen-cajon">
+                    <img src="{{ url_for('static',filename='argumentacion.png')}}" alt="Argumentacion">
+                            </div>
+                            <h3>ARGUMENTACIÓN</h3>
+                            <span>Ver Información</span>
+                        </summary>
+                        
+                        <div class="informacion-tema"></div>
+                        <br><br><br>  
+                <h4>¿Qué es la argumentación?</h4>
+                <p>
+                    La argumentación es un proceso comunicativo mediante el cual una persona presenta 
+                    y defiende una postura sobre un tema utilizando razones, ejemplos, datos y evidencias.
+                    Su propósito puede ser convencer a otras personas, justificar una opinión, defender
+                     una propuesta o analizar un problema desde diferentes perspectivas.
+                </p>
+                <br><br><br>
+                <h4>Características</h4>
+                <p>Tiene una postura: El autor expresa una idea que desea defender.</p>
+                <p>Utiliza razones: Explica por qué considera válida su postura.</p>
+                <p>Puede incluir evidencias: Emplea datos, ejemplos y fuentes confiables.</p>
+                <p>Presenta una estructura: Organiza las ideas para que el mensaje sea comprensible.</p>
+                <p>Considera otras opiniones: Puede analizar posturas diferentes y responder a ellas.</p>
+                <p>Busca convencer o persuadir: Pretende influir en la manera de pensar o actuar del receptor.</p>
+                <p>Requiere pensamiento crítico: Es necesario evaluar si las razones presentadas son suficientes y pertinentes.</p>
+                <br><br><br>
+                <h4>Elementos de la argumentación</h4>
+                <p> Tema: Es el asunto sobre el que se discute o se presenta una postura.</p>
+                <p> Tesis: Es la afirmación principal que el autor defiende.</p>
+                <p>Argumentos: Son las razones que justifican la tesis.</p>
+                <p>Evidencias: Son  los datos, hechos, investigaciones o ejemplos verificables que respaldan los argumentos.</p>
+                <p> Contra argumentos: Son  las razones o posturas que cuestionan la tesis.</p>
+                <p>Refutación: Es la respuesta razonada que se ofrece para cuestionar un contraargumento o demostrar sus limitaciones.</p>
+                <p>Conclusión: Es la parte final en la que se retoma la postura y se resumen las razones más importantes.</p>
+                <br><br><br><br>
+                <h4>Importacia de la Argumentacion</h4>
+                <p>
+                    La argumentación es fundamental porque nos permite expresar nuestras 
+                    ideas con claridad y respaldo mediante razones, lo que nos ayuda a pensar
+                     de manera más ordenada, crítica y objetiva. Al argumentar, no solo defendemos 
+                     nuestros puntos de vista, sino que también aprendemos a escuchar y comprender 
+                     las perspectivas de los demás.
+                </p>
+                <br><br><br>
+                <h4>Conoce mas acerca de: </h4>
+                 <div class="video-cajon">
+                        <video controls>
+                            <source src="{{ url_for('static',filename='Argumentativo.png.mp4')}}" type="video/mp4">
+                        </video>
+                    </div> 
+
+                    <!-- === ACTIVIDAD: Argumentación === -->
+<div style="background:#e8fde8; padding:15px; border-radius:8px; margin-top:20px;">
+    <h4>📝 Actividad</h4>
+    
+    {% if act3 %}
+    <div id="resultado-argumentacion"></div>
+        <p><strong>Calificación: {{ nota3 }}/100</strong></p>
+
+        <p style="background:#e8f5e9; padding:12px; border-radius:8px; text-align:center; font-weight:bold;">
+        {{ mensaje }}
+        </p>
+
+        <p>1. Tu respuesta: {{ act3.p1[0] }} — {{ act3.p1[1] }}</p>
+        <p>2. Tu respuesta: {{ act3.p2[0] }} — {{ act3.p2[1] }}</p>
+        <a href="{{ url_for('actividad_argumentacion') }}" style="color:#009933;"><button>Volver a intentar</button></a>
+    {% else %}
+        <form action="{{ url_for('actividad_argumentacion') }}" method="POST">
+            <p><strong>1.</strong> Afirmación principal que el autor defiende:</p>
+            <label><input type="radio" name="p1" value="a" required> a) Argumento</label><br>
+            <label><input type="radio" name="p1" value="b"> b) Evidencia</label><br>
+            <label><input type="radio" name="p1" value="c"> c) Tesis</label><br>
+            <label><input type="radio" name="p1" value="d"> d) Conclusión</label><br><br>
+            
+            <p><strong>2.</strong> Razones que justifican la tesis:</p>
+            <label><input type="radio" name="p2" value="a" required> a) Evidencias</label><br>
+            <label><input type="radio" name="p2" value="b"> b) Argumentos</label><br>
+            <label><input type="radio" name="p2" value="c"> c) Contraargumentos</label><br>
+            <label><input type="radio" name="p2" value="d"> d) Refutación</label><br><br>
+            
+            <button type="submit" style="background:#009933; color:white; border:none; padding:8px 16px; border-radius:4px; cursor:pointer;">✅ Calificar</button>
+        </form>
+    {% endif %}
+</div>
+                    </details>
+                </article>
+        </section>
+    </main>
+     <footer>
+        <p><strong>Contacto:</strong>Telefono:7262518090</p>
+        <p><strong>Correo:</strong>Plantel Cecytem Villa Victoria@soycecytem.mx</p>
+        <p>StudyVance 2026</p>
+    </footer>
+
+    <script>
+        function saludar_1() {
+     alert("¡Hola! Bienvenid@ a la materia de Matemáticas");
+     window.location.href = "{{ url_for('matematicas') }}";
+     <!--el window sirve para que te mande a la pagina que quieras ir-->
+        }
+    </script>
+    <script>
+        function saludar_3() {
+     alert("¡Hola! Bienvenid@ a la materia de Filosofía");
+     window.location.href = "{{ url_for('filosofia') }}";
+       }
+    </script>
+    <script>
+        function saludar_4() {
+     alert("¡Hola! Bienvenid@ a la materia de Ciencias Naturales");
+     window.location.href = "{{ url_for('cienciasnaturales') }}";
+       }
+    </script>
+
+    <!--funcion paraque al calificar las actividades se vea el resultado y no se salga de ese tema-->
+    <script>
+window.addEventListener("load", function () {
+    const resultado = "{{ mostrar_resultado|default('') }}";
+<!--muestra el resultado de la actividad-->
+    if (resultado) {
+        const elemento = document.getElementById(resultado);
+
+        <!--si esxite el elemnto -->
+        if (elemento) {
+            <!--subira la pagina y luego bajara-->
+            setTimeout(function () {
+                <!--bajara hasta el elemento de actividad-->
+                elemento.scrollIntoView({
+                    <!--sirve para bajar lento y no de rapido-->
+                    behavior: "smooth",
+                    <!--tiene que estar en el centro-->
+                    block: "center"
+                });
+            }, 200);
+        }
+    }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <title>Matemáticas  -StudyVance</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='estilos.css')}}">
+</head>
+
+<body>
+    <!--encabezado-->
+    <header class="encabezado">
+        <div class="logo">
+            <img src="{{ url_for('static',filename='logo.png') }}" alt="Logo de la pagina">
+
+        </div>
+        <div class="titulos">
+            <h1>Study Vance</h1>
+            <p>
+                Matemáticas-Nivel Bachillerato
+            </p>
+            <p>
+                Aprende,comprende y aplica tus conocimientos
+            </p>
+
+        </div>
+
+    </header>
+
+    <main>
+        <section class="contenido-materia">
+            <!--Regresar-->
+            <a href="{{ url_for('index')}}" class="navegacion">
+                🏠Regresar al menú
+            </a>
+            
+
+            <!-- Navegación entre materias -->
+<div class="navegacion-materias">
+    <br>
+
+    <a href="{{ url_for ('lenguaycomunicacion' )}}" class="navegacion" onclick="saludar_2()">Lengua y Comunicación </a> 
+    <!-- <div onclick="saludar_2()"></div>-->
+    <br>
+    <a href="{{ url_for('filosofia')}}" class="navegacion" onclick="saludar_3()">Filosofía</a> 
+    <br>
+    <a href="{{ url_for('cienciasnaturales')}}" class="navegacion" onclick="saludar_4()">Ciencias Naturales</a>
+</div>
+<br><br><br>
+            
+
+            <!--Introduccion-->
+            <h2 class="titulo-materia">Matemáticas</h2>
+            <br>
+            <p>
+                En esta sección encontrarás información sobre temas importantes
+                de matemáticas de nivel bachillerato.
+                Cada tema incluye una explicación ya resuelta para que puedas 
+                comprender mejor cada tema y asi reforzar tus conocimientos.
+            </p>
+             <div class="cajones-materias">
+                <!--   Tema 1   -->
+                   <article class="cajon-materia">
+                    <details {% if act1 %}open{% endif %}>
+                    
+                        <summary>
+                            <div class="imagen-cajon">
+                        <img src="{{ url_for('static',filename='primergrado.png')}}" alt="Ecuaciones de primer grado">
+
+                            </div>
+                        <h3>Ecuaciones de primer grado</h3>
+                        <span>Ver Información</span>
+                        </summary>
+                        <br><br><br>
+                        <div class="informacion-tema">
+                            <h4>Información</h4>
+                            <p>
+                    Una ecución lineal de primer grado es una 
+                    igualdad matematica que contiene una variable elevada a 
+                    la primer potencia
+                </p>
+                <p>
+                    Su objetivo es encontrar el valor de la variable
+                    que hace verdadera la igualdad
+                </p>
+                <br><br>
+                <h4>Fórmula</h4>
+                <p class="formula">
+                    <p>Fórmula:</p>
+                    <strong>ax + b = c</strong>
+                </p>
+                <br><br>
+                <h4>Ejemplo</h4>
+                <p>
+                    <strong>3x + 6 = 21</strong>
+                </p>
+                <p>3x = 21 - 6</p>
+                <p>3x = 15</p>
+                <p>x = 15 / 3</p>
+                <p><strong>x = 5</strong></p>
+                <p class="respuesta">
+                    x=5
+                </p>
+                <br><br>
+                 <h4>Ejemplo de la vida real</h4>
+                    <p>
+                        Una persona utiliza un servicio de 
+                        transporte que cobra $140 de tarifa inicial
+                        y $8 por cada kilometro recorrido.
+                        Si pago $120, podemos utilizar una ecuación 
+                        para saber cuantos kilometros recorrio.
+                    </p>
+                    <br><br>
+                <!--Solucion-->
+                    <h4>Ejemplo resuelto</h4>
+                    <p>
+                        Primero planteamos la ecuación
+                    </p>
+                    <p>
+                        <strong>40 + 8x = 120</strong>
+                    </p>
+                    <p>
+                        Como segundo paso se resta 40
+                    </p>
+                    <p>
+                        nos queda 8x = 80
+                    </p>
+                    <p>
+                        Dividimos entre 8
+                    </p>
+                    <p>
+                        <strong>x = 10</strong>
+                    </p>
+                    <br><br>
+                    <p class="respuesta">
+                        Resultado: La persona recorrio 10 kilometros
+                    </p>
+                    <br><br>
+                    <h4>Video de apoyo</h4>
+                    <div class="video-cajon">
+                        <video controls>
+                            <source src="{{ url_for('static',filename='videoprimergrado.png.mp4')}}" type="video/mp4">
+                            
+                        </video>
+                   </div>
+
+                   <br><br>
+                   <h4>Aprendé y práctica de una manera más sencilla</h4>
+                   <div class="video-cajon"> 
+                    <video controls>
+                        <source src="{{ url_for('static',filename='primersencillo.png.mp4')}}" type="video/mp4">
+                    </video>
+                   </div>
+
+
+                   <!-- === ACTIVIDAD: Primer Grado === -->
+                    
+                        <div  style="background:#e8f4fd; padding:15px; border-radius:8px; margin-top:20px;">
+                            <h4>Actividad</h4>
+                            
+                            {% if act1 %}
+                            <div id="resultado-primer-grado">
+                                <p><strong>Calificación: {{ nota1 }}/100</strong></p>
+
+                                <p style="background:#e8f5e9; padding:12px; border-radius:8px; text-align:center; font-weight:bold;">
+                                {{ mensaje }}
+                                </p>
+
+                                <p>1. Tu respuesta: {{ act1.p1[0] }} — {{ act1.p1[1] }}</p>
+                                <p>2. Tu respuesta: {{ act1.p2[0] }} — {{ act1.p2[1] }}</p>
+                                <a href="{{ url_for('actividad_primer_grado') }}" style="color:#0066cc;"> <button>Intentar de nuevo</button></a>
+                            </div>
+                            {% else %}
+                            
+                                <form action="{{ url_for('actividad_primer_grado') }}" method="POST">
+                                    <p><strong>1.</strong> Resuelve: 3x + 6 = 21</p>
+                                    <input type="text" name="p1" placeholder="Tu respuesta" required style="padding:6px; width:100%; max-width:250px; border:1px solid #ccc; border-radius:4px;">
+                                    
+                                    <p><strong>2.</strong>  Un servicio de taxis cobra $40 pesos inicialmente  + $8 por km. Si pagó $120, ¿cuántos km recorrió?</p>
+                                    <input type="text" name="p2" placeholder="Tu respuesta" required style="padding:6px; width:100%; max-width:250px; border:1px solid #ccc; border-radius:4px;">
+                                    
+                                    <br><button type="submit" style="background:#0066cc; color:white; border:none; padding:8px 16px; border-radius:4px; margin-top:12px; cursor:pointer;">Calificar</button>
+                                </form>
+                            {% endif %}
+                        </div>
+
+                    </details>
+
+                </article>
+        
+               <!------   Ecuaciones de segundo grado   ----->
+               <article class="cajon-materia">
+                <details {% if act2 %}open{% endif %}>
+                
+                    <summary>
+                        <div class="imagen-cajon">
+                    <img src="{{ url_for('static',filename='segundogrado.png')}}" alt="Ecuaciones de segundo grado">
+                        </div>
+                    <h3>Ecuaciones de segundo grado</h3>
+                    <span>Ver información</span>
+                    </summary>
+                    <br><br>
+                    <div class="informacion-tema">
+                        <h4>Información</h4>
+                <p>
+                    Una ecuación de segundo grado tambien llamadas
+                    ecuaciones cuadraticas, son ecuaciones en la que
+                    la incognita(normalmente x) esta elevada a la 2.
+                </p>
+                <p>
+                    Su objetivo es encontrar el valor de la 
+                    variable elevada a 2.
+                </p>
+                <br><br>
+                <h4>Fórmula general</h4>
+                <p class="formula">
+                    <p>Formula:</p>
+                    <strong>ax<sup>2</sup>+ bx + c = 0</strong><br>
+                    <strong>
+                        <p> x=(-b &#177 &#8730;(b<sup>2</sup>-4ac))/2a</p>
+ 
+                    </strong>
+                </p>
+                <br><br>
+                <h4>Ejemplo</h4>
+                <p>x + 7x <sup>2</sup>+ 10 = 10</p>
+                <p>Identificamos: a=1, b=7, c=10</p>
+                <p>Sustituimos en formula general: x=-7 &#177 &#8730;7<sup>2</sup>-4(1) (10)/2 (1)</p>
+                <p> Resolvemos y reducimos: x=-7 &#177  &#8730;49-40/2 </p>
+                <p> Seguimos reduciendo: x=-7  &#177  &#8730;9/2</p>
+                <p>Tenemos la reducción: -7 &#177 3/ 2</p>
+                <p>Calculamos las soluciones: </p> 
+                <p>x 1 = -7+3/2 = -4/2= -2</p>
+                <p> x 2= -7-3/2 = -10/2= -5</p>
+                <p>Respuesta:</p>
+                <p>x 1 = -2</p>
+                <p>x 2 = -5</p>
+
+                <br><br>
+                <h4>Ejemplo de la vida real</h4>
+                <p>
+                    Un parque rectangular tiene un area de 30m<sup>2</sup>
+                    El largo mide un metro mas que el ancho.
+                    ¿Cuánto mide cada lado?
+                </p>
+                <br><br>
+                <p>paso 1: Definir variables</p>
+                <p>ancho = x</p>
+                <p>lago = x + 1</p>
+                <p>area = largo * ancho = 30</p>
+                <br><br>
+                <p>paso 2: Armar la ecuación</p>
+                <p>x(x + 1) = 30</p>
+                <p>x <sub>2</sub> + x = 30</p>
+                <p>x <sub>2</sub> + x - 30 = 0</p>
+                <br><br>
+                <p>paso 3: Identificar valores</p>
+                <p>a = 1,</p>
+                <p>b = 1,</p>
+                <p>c = - 30</p>
+                <br><br>
+                <p>Paso 4: Sustituir en formula general</p>
+                <p> x=(-1 &#177 &#8730;(1<sub>2</sub>-4(1)(-30)))/2(1)</p>
+                <p>x=(-1 &#177 &#8730;(1 + 120 ))/2</p>
+                <p>x=-1 &#177 121 /2</p>
+                <p>x=-1 &#177 11 /2</p>
+                <br><br>
+                <p>paso 5 : Calcular</p>
+                <p>x 1 = -1 + 11/2 = 10/2 = 5</p>
+                <p>Respuesta final:</p>
+                <p>ancho= 5m</p>
+                <p>lagro = 5 + 1 = 6m</p>
+                <br><br>
+                <p>Comprobación</p>
+                <p>5m * 6m  = 30 m <sup>2</sup></p>
+                <br><br>
+                <p class="respuesta">
+                    Resultado: Cada lado mide: ancho=5m y largo=6m
+                </p>
+                <br><br>
+                 <h4>Video de apoyo</h4>
+                <div class="video-cajon">
+                        <video controls>
+                            <source src="{{ url_for('static',filename='videosegundogrado.png.mp4')}}" type="video/mp4">
+                            
+                        </video>
+                    </div>
+                    <br><br>
+
+                    <h4>Aprendé y práctica de una manera más sencilla</h4>
+                   <div class="video-cajon"> 
+                    <video controls>
+                        <source src="{{ url_for('static',filename='segundosencillo.png.mp4')}}" type="video/mp4">
+                    </video>
+                   </div>
+
+                    <!-- === ACTIVIDAD: Segundo Grado === -->
+                        <div style="background:#fef4e8; padding:15px; border-radius:8px; margin-top:20px;">
+                            <h4> Actividad</h4>
+                            
+                            {% if act2 %}
+                            <div id="resultado-segundo-grado">
+                                <p><strong>Calificación: {{ nota2 }}/100</strong></p>
+
+                                <p style="background:#e8f5e9; padding:12px; border-radius:8px; text-align:center; font-weight:bold;">
+                                {{ mensaje }}
+                                </p>
+
+                                <p>1. Tu respuesta: {{ act2.p1[0] }} — {{ act2.p1[1] }}</p>
+                                <p>2. Tu respuesta: {{ act2.p2[0] }} — {{ act2.p2[1] }}</p>
+                                <a href="{{ url_for('actividad_segundo_grado') }}" style="color:#e67700;"> <button >Intentar de nuevo</button></a>
+                            </div>
+                            {% else %}
+                                <form action="{{ url_for('actividad_segundo_grado') }}" method="POST">
+                                    <p><strong>1.</strong> En la ecuacion: x² + 7x + 10 = 0, ¿cuál es la solución menor?</p>
+                                    <input type="text" name="p1" placeholder="Tu respuesta" required style="padding:6px; width:100%; max-width:250px; border:1px solid #ccc; border-radius:4px;">
+                                    
+                                    <p><strong>2.</strong> Una caja tiene un area de 30m², el largo es 1m más que el ancho. ¿Cuánto mide el ancho?</p>
+                                    <input type="text" name="p2" placeholder="Tu respuesta" required style="padding:6px; width:100%; max-width:250px; border:1px solid #ccc; border-radius:4px;">
+                                    
+                                    <br><button type="submit" style="background:#e67700; color:white; border:none; padding:8px 16px; border-radius:4px; margin-top:12px; cursor:pointer;">Calificar</button>
+                                </form>
+                            {% endif %}
+                        </div>
+                </details>
+               </article>
+
+
+               <!------   Ecuaciones de tercer grado   ----->
+               <article class="cajon-materia">
+                <details {% if act3 %}open{% endif %}>
+                   
+                    <summary>
+                        <div class="imagen-cajon">
+                    <img src="{{ url_for('static',filename='tercergrado.png')}}" alt="Ecuaciones de tercer grado">
+                        </div>
+                    <h3>Ecuaciones de tercer grado</h3>
+                    <span>Ver información</span>
+                    </summary>
+                    <br><br>
+                    <div class="informacion-tema">
+                        <h4>Información</h4>
+                    <p>
+                  Una ecuación de tercer grado tambien conocida como como 
+                  ecuaciones polinomicas donde la mayor potencia de la variable es 3.
+                </p>
+                <p>
+                    Su objetivo es emcontrar el valor o valores
+                    de x que hacen que la igualdad sea verdadera.
+                </p>
+                <br><br>
+                <h4>Fórmula general</h4>
+                <p class="formula">
+                    <p>Fórmula:</p>
+                    <strong> ax <sup>3</sup> + bx <sup>2</sup> + cx + d = 0</strong>
+                </p> 
+                <br><br>
+                <h4>Ejemplo</h4>
+                <p>x <sup>3</sup> - 6x <sup>2</sup> + 11x - 6 = 0</p>
+                <p>Identificamos: a=1x  <sup>3</sup>, </p>
+                <p>b=-6x <sup>2</sup>,</p>
+                <p>c=+11x,</p>
+                <p> d=-6 </p>
+                <p>Sustituimos la formula:</p>
+                <p>(1) <sup>3</sup>- 6(1) <sup>2 + 11(1) - 6</sup></p>
+                <p>=1 -6 + 11 = 6</p>
+                <p>= 0</p>
+                <p>Paso 2: Dividimos entre(x-1)</p>
+                <p>x = 1</p>
+                <p>Tomamos los números: 1, -6 , 11 , -6</p>
+                <p>Bajamos el 1:</p>
+                <p>1 * 1 = 1 __ -6 + 1 = -5</p>
+                <p>-5 * 1 = - 5 __- 11 + (-5) = 6</p>
+                <p>6 * 1 = 6 ___ -6 + 6 = 0</p>
+                <p>Resultado: x <sup>2</sup> - 5x + 6 = 0</p>
+                <p>Paso 3: Resolvemos la ecuación de segundo grado</p>
+                <p>Tenemos:</p>
+                <p>x <sup>2</sup> - 5x + 6 = 0</p>
+                <p>Buscamos 2 números que multiplicados de 6 y sumados den 5</p>
+                <p>esos número son: 2 y 3</p>
+                <p>Entonces escribimos:</p>
+                <p>(x-2) (x-3) = 0</p>
+                <p>Igualamos cada parte a cero:</p>
+                <p>primera parte: x - 2 = 0</p>
+                <p>sumanos 2 a ambos lados: x = 2</p>
+                <p>Segunda parte: x - 3 = 0 </p>
+                <p>Sumamos 3 a ambos lados:x = 3</p>
+                <p>Respuesta:</p>
+                <p>z=1, x=2, x=3</p>
+                <br><br>
+                <h4>Ejemplo de la vida real</h4>
+                <p>
+                    Se quiere hacer una caja con base cuadrada y 
+                    altura de 3 cm. El volumen total es de 48cm <sup>3</sup>.
+                    ¿Cuánto mide el lado de la base?
+                </p>
+                <br><br>
+                <p> paso 1_Datos:</p>
+                <p>lado de la base:x</p>
+                <p>altura:3cm</p>
+                <p>volumen=lado*lado*altura = 3x <sup>2</sup></p>
+                <br><br>
+                <p>Paso 2_Ecuacion:</p>
+                <p>3x <sup>2</sup> = 48</p>
+                <p>3x <sup>2</sup> - 48 = 0</p>
+                <br><br>
+                <p>Paso3_Identidicamos en la formula:</p>
+                <p>a=3x <sup>2</sup></p>
+                <p>b=0x</p>
+                <p>c=-48</p>
+                <br><br>
+                <p>Paso4_Resolución</p>
+                <p>3x <sup>2</sup> - 48 = 0</p>
+                <p>3x <sup>2</sup> = 48</p>
+                <p>x <sup>2</sup> = 16</p>
+                <p> x = 4 cm</p>
+                <br><br>
+                <p class="respuesta">
+                    Resultado: El lado de la base es de : 4cm
+                </p>
+                <br><br>
+                <h4>Video de apoyo</h4>
+                <div class="video-cajon">
+                        <video controls>
+                            <source src="{{ url_for('static',filename='videotercergrado.png.mp4')}}" type="video/mp4">
+                        </video>
+                    </div>
+
+                    <br><br>
+                    <h4>Aprendé y práctica de una manera más sencilla</h4>
+                   <div class="video-cajon"> 
+                    <video controls>
+                        <source src="{{ url_for('static',filename='tercersencillo.png.mp4')}}" type="video/mp4">
+                    </video>
+                   </div>
+
+
+
+
+                    <!-- === ACTIVIDAD: Tercer Grado === -->
+                        <div style="background:#e8fde8; padding:15px; border-radius:8px; margin-top:20px;">
+                            <h4> Actividad</h4>
+                            
+                            {% if act3 %}
+                            <div id="resultado-tercer-grado">
+                                <p><strong>Calificación: {{ nota3 }}/100</strong></p>
+
+                                <p style="background:#e8f5e9; padding:12px; border-radius:8px; text-align:center; font-weight:bold;">
+                                {{ mensaje }}
+                                </p>
+
+                                <p>1. Tu respuesta: {{ act3.p1[0] }} — {{ act3.p1[1] }}</p>
+                                <p>2. Tu respuesta: {{ act3.p2[0] }} — {{ act3.p2[1] }}</p>
+                                <a href="{{ url_for('actividad_tercer_grado') }}" style="color:#009933;"><button>Intentar de nuevo</button></a>
+                            </div>
+                            {% else %}
+                                <form action="{{ url_for('actividad_tercer_grado') }}" method="POST">
+                                    <p><strong>1.</strong> En la ecuación:  x³ - 6x² + 11x - 6 = 0, escribe una de sus soluciónes</p>
+                                    <input type="text" name="p1" placeholder="Tu respuesta" required style="padding:6px; width:100%; max-width:250px; border:1px solid #ccc; border-radius:4px;">
+                                    
+                                    <p><strong>2.</strong> Una caja cuenta con una base cuadrada, altura de 3cm, volumen de 48cm³. ¿Cuánto mide el lado de la base?</p>
+                                    <input type="text" name="p2" placeholder="Tu respuesta" required style="padding:6px; width:100%; max-width:250px; border:1px solid #ccc; border-radius:4px;">
+                                    
+                                    <br><button type="submit" style="background:#009933; color:white; border:none; padding:8px 16px; border-radius:4px; margin-top:12px; cursor:pointer;">Calificar</button>
+                                </form>
+                            {% endif %}
+                        </div>
+                   </details>
+                </article>
+              </div>
+
+                </a>
+              </div>
+        
+        </section>
+    </main>
+    <footer>
+        <p><strong>Contacto:</strong>Telefono:7262518090</p>
+        <p><strong>Correo:</strong>Plantel Cecytem Villa Victoria@soycecytem.mx</p>
+        <p>StudyVance 2026</p>
+    </footer>
+
+
+    <script>
+        function saludar_2() {
+     alert("¡Hola! Bienvenid@ a la materia de Lengua y Comunicacion");
+     window.location.href = "{{ url_for('lenguaycomunicacion') }}";
+       }
+    </script>
+    <script>
+         function saludar_3() {
+     alert("¡Hola! Bienvenid@ a la materia de Filosofia");
+     window.location.href = "{{ url_for('filosofia') }}";
+       }
+    </script>
+    <script>
+        function saludar_4() {
+     alert("¡Hola! Bienvenid@ a la materia de Ciencias Naturales");
+     window.location.href = "{{ url_for('cienciasnaturales') }}";
+       }
+    </script>
+
+    <script>
+    window.addEventListener("load", function () {
+
+        const resultado = "{{ mostrar_resultado|default('') }}";
+
+        if (resultado) {
+
+            const elemento = document.getElementById(resultado);
+
+            if (elemento) {
+                elemento.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+            }
+
+        }
+
+    });
+</script>
+
+</body>
+</html>

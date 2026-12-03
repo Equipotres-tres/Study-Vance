@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>StudyVance</title>
+
+    <link rel="stylesheet" href="{{ url_for('static',filename='estilos.css')}}">
+</head>
+
+<body>
+    
+         <!--JAVASCRIPT-->
+    <script>
+        // Consultar el programa en Flask
+        fetch("/contador")
+        .then (response => response.json())
+        .then (data => {
+
+            //Muestra el numero de visitas
+            document.getElementById("visitas").textContent=
+            data.visitas;
+        })
+        .catch( error =>  {
+            console.error(
+                "Error al obtener el contador:",
+                error
+            );
+        });
+    </script>
+
+    <header class="encabezado">
+        <div class="logo">
+            <img src="{{ url_for('static',filename='logo.png') }}" alt="Logo de la pagina">
+        </div>
+        
+        <div class="titulos">
+            <h1>StudiVance</h1>
+            <p>Domina la preparatoria a tu ritmo</p>
+            <p>Tu aprendizaje tu mayor logro</p>
+        </div>
+        
+    
+        <div class="contador" >
+            <h3>Visitas</h3>
+        
+            <div id="visitas">
+                {{ total_visitas}}
+
+            </div>
+        </div>
+        <br><br><br><br>
+        <br><br><br><br>
+
+       
+
+    </header>
+
+    <main>
+        
+
+        <section class="materias">
+            <h2>Materias</h2>
+            <div class="contenedor-materias">
+
+                <!--Matematicas-->
+                <div href="{{ url_for('matematicas')}}" class="tarjeta">
+                    
+                    
+                    <div class="imagen-materia">
+                        <img src="{{ url_for('static',filename='matematicas.png')}}" alt="Imagen de matematicas">
+
+                    </div>
+                    
+                    <h3 onclick="saludar_1()"> Matemáticas</h3>
+                    <p>
+                        Aprende y práctica diferentes temas matemáticos   
+                    </p>
+            
+                </div>
+
+                <!--lenguaycomunicacion-->
+                <div href="{{ url_for('lenguaycomunicacion')}}" class="tarjeta">
+                    <div class="imagen-materia">
+                        <img src="{{ url_for('static',filename='lenguaycomunicacion.png')}}" alt="Imagen de lenguaycomunicacion">
+
+                    </div>
+                    <h3 onclick="saludar_2()">Lengua y Comunicación</h3>
+                    <p>
+                        Aprende y práctica diferentes temas que te ayudarán a mejorar.
+                    </p>
+                    
+                </div>
+
+                <!--Filosofia-->
+                <div href="{{ url_for('filosofia')}}" class="tarjeta">
+                    <div class="imagen-materia">
+                        <img src="{{ url_for('static',filename='filosofia.png')}}" alt="filosofia">
+
+                    </div>
+                    <h3 onclick="saludar_3()">Filosofía</h3>
+                    
+                    <p>
+                        Desarrolla tu mente y mira más haya de que lo aún 
+                        no puedes imaginar.
+                    </p>
+                </div>
+
+                 <!--Ciencias Naturales-->
+                <div href="{{ url_for('cienciasnaturales')}}" class="tarjeta">
+                    <div class="imagen-materia">
+                        <img src="{{ url_for('static',filename='cienciasnaturales.png')}}" alt="cienciasnaturales">
+
+                    </div>
+                    <h3 onclick="saludar_4()">Ciencias Naturales</h3>
+                     
+                    <p>
+                         La ciencia es la clave de nuestro futuro, experimenta,aprende y desafía
+                    </p>                  
+                </div>
+            </div>       
+        </section>
+    </main>
+
+    <footer>
+        <p><strong>Contacto:</strong>Telefono:7262518090</p>
+        <p><strong>Correo:</strong>Plantel Cecytem Villa Victoria@soycecytem.mx</p>
+        <p>StudyVance 2026</p>
+    </footer>
+
+    <script>
+ function saludar_1() {
+     alert("¡Hola! Bienvenid@ a la materia de Matemáticas");
+     window.location.href = "{{ url_for('matematicas') }}";
+ }
+ function saludar_2() {
+     alert("¡Hola! Bienvenid@ a la materia de Lengua y Comunicación");
+     window.location.href = "{{ url_for('lenguaycomunicacion') }}";
+ }
+ function saludar_3() {
+     alert("¡Hola! Bienvenid@ a la materia de Filosofía");
+     window.location.href = "{{ url_for('filosofia') }}";
+ }
+ function saludar_4() {
+     alert("¡Hola! Bienvenid@ a la materia de Ciencias Naturales");
+     window.location.href = "{{ url_for('cienciasnaturales') }}";
+ }
+ </script>
+</body>
+</html>

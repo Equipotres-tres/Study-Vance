@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <title>Ciencias Naturales -StudyVance</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='estilos.css')}}">
+</head>
+
+<body>
+    <!--encabezado-->
+    <header class="encabezado">
+        <div class="logo">
+            <img src="{{ url_for('static',filename='logo.png') }}" alt="Logo de la pagina">
+
+        </div>
+        
+        <div class="titulos">
+            <h1>Study Vance</h1>
+            <p>
+                Ciencias Naturales -Nivel Bachillerato
+            </p>
+            <p>
+                Aprende,comprende y aplica tus conocimientos
+            </p>
+
+        </div>
+
+    </header>
+
+    <main>
+        <section class="contenido-meteria">
+            <!--Regresar-->
+            <a href="{{ url_for('index')}}" class="navegacion">
+                🏠Regresar al menú
+            </a>
+            <br>
+
+             <!-- Navegación entre materias -->
+<div class="navegacion-materias">
+    <a href="{{ url_for('matematicas')}}" class="navegacion" onclick="saludar_1()">Matematicas </a>
+    <br>
+    <a href="{{ url_for('lenguaycomunicacion')}}" class="navegacion" onclick="saludar_2()">Lengua y Comunicación</a> 
+    <br>
+    <a href="{{ url_for('filosofia')}}" class="navegacion" onclick="saludar_3()">Filosofía</a> 
+    
+</div>
+<br><br><br>
+
+
+
+             <!--Introduccion-->
+            <h2 class="titulo-materia">Ciencias Naturales</h2>
+            <br>
+            <p>
+                En esta sección encontraras información sobre temas importantes
+                de Ciencias Naturales  a nivel bachillerato.Cada tema te ayudara a comprender mejor
+                lo que buscas y lo que deseas encontrar,nunca dejes de preguntarte lo que sepuede comprobar.
+            </p>
+            <div class="cajones-materias">
+            <!--   Tema 1   -->
+               <article class="cajon-materia">
+                <details {% if act1 %}open{% endif %}>
+                
+                    <summary>
+                <div class="imagen-cajon">
+                    <img src="{{ url_for('static',filename='definicion.png')}}" alt="Que son las Ciencias Naturales">
+                </div>
+                <h3>¿Qué es?</h3>
+                <span>Ver Información</span>
+                    </summary>
+                    <br><br>
+                     <div class="informacion-tema"></div>
+
+                
+                <h4>Definición</h4>
+                <p>
+                Las ciencias naturales son aquellas que tienen por objeto de estudio la naturaleza.
+                 Utilizan el método científico y se apoyan en las ciencias formales, principalmente la matemática y la lógica.
+                  Es el conjunto de conocimientos que se obtienen mediante la observación y la experimentación. Estos conocimientos 
+                  deben ser comprobables y sistemáticos, y se utilizan para predecir, estudiar y explicar fenómenos
+                </p>
+                <br><br><br>
+                <h4>Características</h4>
+                <br><br>
+                <p>
+                    <h5>Sistematicidad:</h5> Las ciencias naturales son sistemáticas, es decir, sus conocimientos están organizados y relacionados unos con otros. 
+                    Cada conocimiento científico tiene un significado que tiene relación y un nivel de jerarquía con respecto a otros conocimientos.
+                </p>
+                <br><br>
+                <p>
+                    <h5>Racionalidad:</h5> La indagación del mundo físico se hace de manera racional. Esto quiere decir que, además de la exploración,
+                     se lo conoce a través de conceptos. El concepto unifica contenidos de la experiencia.
+                </p>
+                <br><br>
+                <p>
+                    <h5>Verificación:</h5>
+                    Las ciencias naturales se pueden comprobar a través de la observación.
+                </p>
+                <br><br>
+                <p>
+                    <h5>Objetividad:</h5> Las ciencias naturales utilizan una mirada imparcial: 
+                    observa las cosas como son, a través de procedimientos aceptados por la comunidad científica,
+                     evitando la influencia de factores subjetivos.
+                </p>
+                <br><br>
+                <p>
+                    <h5>Experimentación:</h5>Las ciencias naturales estudian los fenómenos intentando reproducir
+                     las condiciones específicas en que se pretenden estudiar. Por lo general, la experimentación 
+                     se realiza en laboratorios, donde se hacen aproximaciones o se establecen límites de tales condiciones
+                </p>
+                <br><br><br>
+                <h4>Conoce mas acerca de: </h4>
+                <div class="video-cajon">
+                        <video controls>
+                            <source src="{{ url_for('static',filename='queson.png.mp4')}}" type="video/mp4">
+                        </video>
+                    </div>
+
+                    <!-- === ACTIVIDAD: ¿Qué son las Ciencias Naturales? === -->
+<div style="background:#e8f4fd; padding:15px; border-radius:8px; margin-top:20px;">
+    <h4>📝 Actividad</h4>
+    
+    {% if act1 %}
+    <div id="resultado-ciencias-1">
+        <p><strong>Calificación: {{ nota1 }}/100</strong></p>
+
+        <p style="background:#e8f5e9; padding:12px; border-radius:8px; text-align:center; font-weight:bold;">
+        {{ mensaje }}
+        </p>
+
+        <p>1. Tu respuesta: {{ act1.p1[0] }} — {{ act1.p1[1] }}</p>
+        <p>2. Tu respuesta: {{ act1.p2[0] }} — {{ act1.p2[1] }}</p>
+        <a href="{{ url_for('actividad_quees_ciencias') }}" style="color:#0066cc;"><button>Volver a intentar</button></a>
+    </div>
+    {% else %}
+        <form action="{{ url_for('actividad_quees_ciencias') }}" method="POST">
+            <p><strong>1.</strong> ¿Qué estudian las ciencias naturales?</p>
+            <label><input type="radio" name="p1" value="a" required> a) El comportamiento humano</label><br>
+            <label><input type="radio" name="p1" value="b"> b) La naturaleza</label><br>
+            <label><input type="radio" name="p1" value="c"> c) Los números</label><br>
+            <label><input type="radio" name="p1" value="d"> d) El pensamiento</label><br><br>
+            
+            <p><strong>2.</strong> ¿Cómo obtienen sus conocimientos?</p>
+            <label><input type="radio" name="p2" value="a" required> a) Solamente pensando</label><br>
+            <label><input type="radio" name="p2" value="b"> b) Leyendo libros antiguos</label><br>
+            <label><input type="radio" name="p2" value="c"> c) Observación y experimentación</label><br>
+            <label><input type="radio" name="p2" value="d"> d) Por intuición</label><br><br>
+            
+            <button type="submit" style="background:#0066cc; color:white; border:none; padding:8px 16px; border-radius:4px; cursor:pointer;">✅ Calificar</button>
+        </form>
+    {% endif %}
+</div>
+                </details>
+                </article>
+
+                <!--Tema dos-->
+                <article class="cajon-materia">
+                    <details {% if act2 %}open{% endif %}>
+                    
+                        <summary>
+                            <div class="imagen-cajon">
+                        <img src="{{ url_for('static',filename='agua.png')}}" alt="Ciclo del agua">
+                            </div>
+                            <h3>Ciclo del Agua</h3>
+                            <span>Ver Información</span>
+                        </summary>
+                        <br><br>
+                        <div class="informacion-tema"></div>
+
+                <h4>¿Qué es ?</h4>
+                <p>
+                    El ciclo del agua es el proceso mediante el cual el agua circula constantemente entre la atmósfera, 
+                    la superficie terrestre, los ríos, lagos, mares y el subsuelo.
+                </p>
+                <br><br><br>
+                <h4>Etapas principales:</h4>
+                <br><br>
+                <p> <h5>Evaporación: </h5>
+                     Es la primer etapa donde el calor del Sol convierte el agua de mares, 
+                     ríos y lagos en vapor.
+                </p>
+                <br><br>
+                <p><h5>Condensación: </h5>
+                    Es la segunda etapa donde el vapor se enfría y forma pequeñas gotas que crean las nubes.
+                </p>
+                <br><br>
+                <p><h5>Precipitación:</h5>
+                     Es la tercera etapa donde el agua cae de las nubes en forma de lluvia, nieve o granizo.
+                </p>
+                <br><br>
+                <p><h5>Escorrentía:</h5>
+                    En la cuarta etapa el agua corre por la superficie y llega a ríos, lagos y mares.
+                </p>
+                <br><br>
+                <p><h5>Infiltración: </h5>
+                     Es la quinta etapa donde parte del agua penetra en el suelo y forma aguas subterráneas.
+                </p>
+                <br><br>
+                <p><h5>Acumulación: </h5>
+                   esta es la ultima etapa donde  el agua se almacena en océanos, lagos, ríos, glaciares y otros lugares.
+                </p>
+                <br><br><br>
+                <p><h5>Importancia:</h5>
+                    Es fundamental para la vida porque proporciona agua a los seres vivos, permite el
+                     crecimiento de las plantas, mantiene los ecosistemas y ayuda a regular el clima.
+                </p>
+                <br><br>
+                <h4>Conoce mas acerca de:</h4>
+                <div class="video-cajon">
+                        <video controls>
+                            <source src="{{ url_for('static',filename='ciclo_agua.png.mp4')}}" type="video/mp4">
+                        </video>
+                    </div>
+
+                    <!-- === ACTIVIDAD: Ciclo del Agua === -->
+<div style="background:#e0f7fa; padding:15px; border-radius:8px; margin-top:20px;">
+    <h4>📝 Actividad</h4>
+    
+    {% if act2 %}
+    <div id="resultado-ciencias-2">
+        <p><strong>Calificación: {{ nota2 }}/100</strong></p>
+
+        <p style="background:#e8f5e9; padding:12px; border-radius:8px; text-align:center; font-weight:bold;">
+        {{ mensaje }}
+        </p>
+
+        <p>1. Tu respuesta: {{ act2.p1[0] }} — {{ act2.p1[1] }}</p>
+        <p>2. Tu respuesta: {{ act2.p2[0] }} — {{ act2.p2[1] }}</p>
+        <a href="{{ url_for('actividad_ciclo_agua') }}" style="color:#0097a7;"><button>Volver a intentar</button></a>
+    </div>
+    {% else %}
+        <form action="{{ url_for('actividad_ciclo_agua') }}" method="POST">
+            <p><strong>1.</strong> ¿En qué etapa el agua se convierte en vapor?</p>
+            <label><input type="radio" name="p1" value="a" required> a) Evaporación</label><br>
+            <label><input type="radio" name="p1" value="b"> b) Condensación</label><br>
+            <label><input type="radio" name="p1" value="c"> c) Precipitación</label><br>
+            <label><input type="radio" name="p1" value="d"> d) Infiltración</label><br><br>
+            
+            <p><strong>2.</strong> ¿En qué etapa el agua cae a la tierra?</p>
+            <label><input type="radio" name="p2" value="a" required> a) Condensación</label><br>
+            <label><input type="radio" name="p2" value="b"> b) Precipitación</label><br>
+            <label><input type="radio" name="p2" value="c"> c) Escorrentía</label><br>
+            <label><input type="radio" name="p2" value="d"> d) Acumulación</label><br><br>
+            
+            <button type="submit" style="background:#0097a7; color:white; border:none; padding:8px 16px; border-radius:4px; cursor:pointer;">✅ Calificar</button>
+        </form>
+    {% endif %}
+</div>
+                </details>
+                </article>
+
+                <!--Tema tres-->
+                <article class="cajon-materia">
+                    <details {% if act3 %}open{% endif %}>
+                    
+                
+                        <summary>
+                           <div class="imagen-cajon">
+                    <img src="{{ url_for('static',filename='fosforo.png')}}" alt="Fosforo">
+                           </div>
+                           <h3>Ciclo del Fósforo</h3>
+                           <span>Ver Información</span>
+                        </summary>
+                        <br><br>
+                        <div class="informacion-tema"></div>
+
+                <h4>¿Qué es ?</h4>
+                <p>
+                    El ciclo del fósforo es el proceso mediante el cual el fósforo se mueve entre las rocas, 
+                    el suelo, el agua y los seres vivos. A diferencia del ciclo del agua, no tiene una etapa importante en la atmósfera.
+                </p>
+                <br><br>
+                <h4>Etapas principales:</h4>
+                <br><br>
+                <p><h5>Meteorización:</h5>
+                 En esta etapa las rocas se desgastan y liberan fosfatos al suelo y al agua.
+                </p>
+                <br><br>
+                <p><h5>Absorción por las plantas:</h5>
+                     En esta segunda etapa las plantas toman los fosfatos del suelo mediante sus raíces.
+                </p>
+                <br><br>
+                <p><h5>Transferencia:</h5>
+                    En esta tercera etapa los animales obtienen fósforo al alimentarse de plantas u otros animales.
+                </p>
+                <br><br>
+                <p><h5>Descomposición:</h5>
+                    En la cuarta etapa los restos y excrementos de los seres vivos liberan fósforo nuevamente al suelo.
+                </p>
+                <br><br>
+                <p><h5>Escorrentía:</h5>
+                    En la quita etapa el agua transporta fosfatos hacia ríos, lagos y mares.
+                </p>
+                <br><br>
+                <p><h5>Sedimentación:</h5>
+                     En esta quita etapa el fósforo se deposita en el fondo de cuerpos de agua.
+                </p>
+                <br><br>
+                <p><h5>Elevación geológica: </h5>
+                    En la ultima etapa con millones de años, los sedimentos pueden formar nuevas rocas que vuelven a quedar expuestas.
+                </p>
+                <br><br><br>
+                <p><h5>Importancia:</h5>
+                    El fósforo es necesario para el crecimiento de plantas y animales y forma parte del ADN, ARN, ATP y 
+                    de los huesos y dientes. También es un nutriente esencial para los ecosistemas.
+                </p>
+                <br><br>
+                 <h4>Conoce mas acerca de: </h4>
+                <div class="video-cajon">
+                        <video controls>
+                            <source src="{{ url_for('static',filename='ciclo_fosforo.png.mp4')}}" type="video/mp4">
+                        </video>
+                    </div>
+
+                    <!-- === ACTIVIDAD: Ciclo del Fósforo === -->
+<div style="background:#fff8e1; padding:15px; border-radius:8px; margin-top:20px;">
+    <h4>📝 Actividad</h4>
+    
+    {% if act3 %}
+    <div id="resultado-ciencias-3">
+        <p><strong>Calificación: {{ nota3 }}/100</strong></p>
+
+        <p style="background:#e8f5e9; padding:12px; border-radius:8px; text-align:center; font-weight:bold;">
+        {{ mensaje }}
+        </p>
+
+        <p>1. Tu respuesta: {{ act3.p1[0] }} — {{ act3.p1[1] }}</p>
+        <p>2. Tu respuesta: {{ act3.p2[0] }} — {{ act3.p2[1] }}</p>
+        <a href="{{ url_for('actividad_ciclo_fosforo') }}" style="color:#e65100;"><button>Volver a intentar</button></a>
+    </div>
+    {% else %}
+        <form id="form-act3" action="{{ url_for('actividad_ciclo_fosforo') }}" method="POST">
+            <p><strong>1.</strong> ¿Qué es diferente en el ciclo del fósforo comparado con el del agua?</p>
+            <label><input type="radio" name="p1" value="a" required> a) Es más rápido</label><br>
+            <label><input type="radio" name="p1" value="b"> b) No necesita seres vivos</label><br>
+            <label><input type="radio" name="p1" value="c"> c) No tiene etapa importante en la atmósfera</label><br>
+            <label><input type="radio" name="p1" value="d"> d) No existe</label><br><br>
+            
+            <p><strong>2.</strong> ¿Cómo se libera el fósforo de las rocas?</p>
+            <label><input type="radio" name="p2" value="a" required> a) Meteorización</label><br>
+            <label><input type="radio" name="p2" value="b"> b) Evaporación</label><br>
+            <label><input type="radio" name="p2" value="c"> c) Condensación</label><br>
+            <label><input type="radio" name="p2" value="d"> d) Precipitación</label><br><br>
+            
+            <button type="submit" style="background:#e65100; color:white; border:none; padding:8px 16px; border-radius:4px; cursor:pointer;">✅ Calificar</button>
+        </form>
+    {% endif %}
+</div>
+                    </details>
+                </article>
+            </div>
+            
+        </section>
+    </main>
+
+     <footer>
+        <p><strong>Contacto:</strong>Telefono:7262518090</p>
+        <p><strong>Correo:</strong>Plantel Cecytem Villa Victoria@soycecytem.mx</p>
+        <p>StudyVance 2026</p>
+    </footer>
+    <script>
+          function saludar_1() {
+     alert("¡Hola! Bienvenid@ a la materia de Matematicas");
+     window.location.href = "{{ url_for('matematicas') }}";
+        }
+    </script>
+
+    <script>
+        function saludar_2() {
+     alert("¡Hola! Bienvenid@ a la materia de Lengua y Comunicacion");
+     window.location.href = "{{ url_for('lenguaycomunicacion') }}";
+       }
+    </script>
+    <script>
+         function saludar_3() {
+     alert("¡Hola! Bienvenid@ a la materia de Filosofia");
+     window.location.href = "{{ url_for('filosofia') }}";
+       }
+    </script>
+
+    <script>
+    window.addEventListener("load", function () {
+
+        const resultado = "{{ mostrar_resultado|default('') }}";
+
+        if (resultado) {
+
+            const elemento = document.getElementById(resultado);
+
+            if (elemento) {
+                elemento.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+            }
+
+        }
+
+    });
+</script>
+
+</body>
+</html>         

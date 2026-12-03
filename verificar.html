@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Verificar usuario - StudiVance</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='estilos.css')}}">
+</head>
+<body>
+    <header class="encabezado">
+        <div class="logo">
+            <img src="{{ url_for('static',filename='logo.png')}}" alt="Logo de la pagina">
+        </div>
+        <div class="titulos">
+            <h1>¿Ya estás registrado?</h1>
+            <p>Escribe tu número de control para entrar</p>
+        </div>
+    </header>
+
+    <main class="formulario-sesion">
+        <div class="mensaje-exito"> {{ mensaje }} </div>
+        
+        <form action="{{ url_for('verificar_usuario')}}" method="POST" class="form-registro">
+            <label>Numero de control:</label>
+            <input type="text" name="numero" placeholder="Escribe tu número de control" required>
+
+            <div>
+                <button type="submit" class="boton-enviar">Verificar</button>
+                <a href="{{ url_for('sesion') }}" class="boton-sesion">Regresar</a>
+            </div>
+        </form>
+    </main>
+</body>
+</html>

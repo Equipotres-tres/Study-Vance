@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <title>Filosofía -StudyVance</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='estilos.css')}}">
+</head>
+
+<body>
+    <!--encabezado-->
+    <header class="encabezado">
+        <div class="logo">
+            <img src="{{ url_for('static',filename='logo.png') }}" alt="Logo de la pagina">
+
+        </div>
+        
+        <div class="titulos">
+            <h1>Study Vance</h1>
+            <p>
+                Filosofía-Nivel Bachillerato
+            </p>
+            <p>
+                Aprende,comprende y aplica tus conocimientos
+            </p>
+
+        </div>
+
+    </header>
+
+    <main>
+        <section class="contenido-meteria">
+            <!--Regresar-->
+            <a href="{{ url_for('index')}}" class="navegacion">
+                🏠Regresar al menú
+            </a>
+            <br>
+
+             <!-- Navegación entre materias -->
+<div class="navegacion-materias">
+
+    <a href="{{ url_for('matematicas')}}" class="navegacion" onclick="saludar_1()">Matematicas</a> 
+    <br>
+    <a href="{{ url_for('lenguaycomunicacion')}}" class="navegacion" onclick="saludar_2()">Lengua y Comunicación</a> 
+    <br>
+    <a href="{{ url_for('cienciasnaturales')}}" class="navegacion" onclick="saludar_4()">Ciencias Naturales</a>
+</div>
+<br><br><br>
+
+
+
+             <!--Introduccion-->
+            <h2 class="titulo-materia">Filosofía</h2>
+            <br>
+            <p>
+               En esta sección encontrarás información sobre temas importantes de Filosofía a nivel 
+               bachillerato. Cada tema te ayudará a comprender mejor lo que buscas y lo que deseas 
+               encontrar. Nunca dejes de preguntarte y mira más allá de lo que ahora puedes saber.
+            </p>
+            <div class="cajones-materias">
+            <!--   Tema 1   -->
+               <article class="cajon-materia">
+                <details {% if act1 %}open{% endif %}>
+                
+                
+                    <summary>
+                        <div class="imagen-cajon">
+                    <img src="{{ url_for('static',filename='quees.png')}}" alt="Que es la filosofia">
+                        </div>
+                        <h3>¿Qué es la filosofía?</h3>
+                        <span>Ver Informacion</span>
+                    </summary>
+                    <br><br>
+                    <div class="informacion-tema"></div>
+                <h4>Definición</h4>
+                <p>
+                    La Filosofía es el arte de pensar y cuestionar todo lo que 
+                    nos rodea: la vida, el conocimiento, la verdad, la justicia, 
+                    la belleza y nosotros mismos.
+                </p>
+                <br><br>
+                <h4>Significado de la palabra</h4>
+                <p>
+                    Viene del griego:
+                </p>
+                <p>*filo=amor,amistad</p>
+                <p>*sofia=sabiduría </p>
+                <p>(amor a la sabiduría)</p>
+                <p>
+                    No se trata de solo tener conocimientos,es 
+                    querer aprender y comprender siempre mas haya de lo 
+                    que se sabe.
+                </p>
+                <br><br>
+                <p><strong>¿Porqué se considera importante?</strong></p>
+                <P>*Cuestiona todo es decir,no acepta nada sin antes prenguntarse:</P>
+                <p>¿Por qué?</p>
+                <p>¿Es cierto?</p>
+                <p>¿De verdad?</p>
+                <p>🧠Busca respuestas profundas,va mas halla de lo que se ve a simple vista
+                </p>
+                <p>🧠Usa la razón y el dialogo,no se basa en creencias sin fundamento,
+                    si no en pensar y conversar.
+                </p>
+                <p>🧠Transforma la mente es decir nos ayuda a pensar mejor,
+                    a entender el por que de las cosas y a decidir con claridad.
+                </p>
+                <br><br>
+                <p><strong>¿Porqué surgio ?</strong></p>
+                <p>
+                   Surgió en la antigua Grecia, aproximadamente en el siglo VI a.C., 
+                   cuando algunas personas comenzaron a buscar explicaciones racionales sobre 
+                   el mundo y la naturaleza, en lugar de explicar todo únicamente mediante mitos y 
+                   relatos de los dioses. Los primeros filósofos se preguntaban de qué estaba hecho
+                    el universo, cómo se originó la vida y por qué ocurrían los fenómenos naturales.
+                </p>
+                <p>
+                    Uno de los primeros Filósofos fue <strong>Tales de Mileto</strong>,
+                    quien intento explicar el origen de todas las cosas mediante un 
+                    principio natural(el agua).
+                </p>
+                <br><br>
+                <h4>Conoce mas acerca de: </h4>
+                <div class="video-cajon">
+                        <video controls>
+                            <source src="{{ url_for('static',filename='que_es.png.mp4')}}" type="video/mp4">
+                        </video>
+                    </div>
+
+                    <!-- === ACTIVIDAD: ¿Qué es la filosofía? === -->
+<div style="background:#e8f4fd; padding:15px; border-radius:8px; margin-top:20px;">
+    <h4>📝 Actividad</h4>
+    
+    {% if act1 %}
+    <div id="resultado-filosofia-1">
+
+        <p style="background:#e8f5e9; padding:12px; border-radius:8px; text-align:center; font-weight:bold;">
+        {{ mensaje }}
+        </p>
+
+        <p><strong>Calificación: {{ nota1 }}/100</strong></p>
+        <p>1. Tu respuesta: {{ act1.p1[0] }} — {{ act1.p1[1] }}</p>
+        <p>2. Tu respuesta: {{ act1.p2[0] }} — {{ act1.p2[1] }}</p>
+        <a href="{{ url_for('actividad_quees_filosofia') }}" style="color:#0066cc;"><button>Volver a intentar</button></a>
+        
+    </div>
+    {% else %}
+        <form action="{{ url_for('actividad_quees_filosofia') }}" method="POST">
+            <p><strong>1.</strong> Filosofía significa:</p>
+            <label><input type="radio" name="p1" value="a" required> a) Conocimiento de la naturaleza</label><br>
+            <label><input type="radio" name="p1" value="b"> b) Amor a la sabiduría</label><br>
+            <label><input type="radio" name="p1" value="c"> c) Estudio de las estrellas</label><br>
+            <label><input type="radio" name="p1" value="d"> d) Explicar todo con mitos</label><br><br>
+            
+            <p><strong>2.</strong> ¿Quién fue uno de los primeros filósofos?</p>
+            <label><input type="radio" name="p2" value="a" required> a) Tales de Mileto</label><br>
+            <label><input type="radio" name="p2" value="b"> b) Platón</label><br>
+            <label><input type="radio" name="p2" value="c"> c) Aristóteles</label><br>
+            <label><input type="radio" name="p2" value="d"> d) Sócrates</label><br><br>
+            
+            <button type="submit" style="background:#0066cc; color:white; border:none; padding:8px 16px; border-radius:4px; cursor:pointer;">✅ Calificar</button>
+        </form>
+    {% endif %}
+</div>
+
+                </details>
+                </article>
+
+                <!--Tema dos-->
+                <article class="cajon-materia">
+                    <details {% if act2 %}open{% endif %}>
+                    
+                        <summary>
+                            <div class="imagen-cajon">
+                    <img src="{{ url_for('static',filename='rama.png')}}" alt="Rama filosofica">
+                            </div>
+                            <h3>Ramas de la filosofía</h3>
+                            <span>Ver Información</span>
+                        </summary>
+                        <div class="informacion-tema"></div>
+                        <br><br>
+                <h4>¿Qué es?</h4>
+                <p>
+                    Las ramas de la Filosofía son las diferentes areas en las que
+                    se divide la filosofía para estudiar y comprender distintos aspectos de la realidad,
+                    el conocimiento, la existencia humana y nuestra forma de actuar.
+                </p>
+                <p>
+                    Cada rama se encarga de estudiar preguntas diferentes sobre el mundo y
+                    la vida.
+                </p>
+                <br><br>
+                <h4>Principales ramas de la filosofía</h4>
+                <h4>Etica:</h4>
+                <p>La brujula del bien y el mal, estudia el comportamiento humano
+                    y reflexiona sobre lo que esta bien oh mal.
+                </p>
+                <h5>Ejemplo:</h5>
+                <p>¿Esta bien mentir para proteger?</p>
+                <br><br>
+                <h4>Epistemología</h4>
+                <p>Estudia y analiza lo limites de el conocimiento humano,
+                    su origen y el como sabemos si algo es verdadero 
+                </p>
+                <h5>Ejemplo:</h5>
+                <p>¿Cómo se sabe que una informacion es cierta?</p>
+                <br><br>
+
+                <h4>Metafísica</h4>
+                <p>Estudia la existencia del ser,la realidad , explora el 
+                    universo y el origen de las cosas.
+                </p>
+                <h5>Ejemplo:</h5>
+                <p>¿Por que existe algo en lugar de nada?</p>
+                <br><br>
+
+                <h4>Estetica</h4>
+                <p>Estudia la belleza.Examina la percepcion del arte,lo bello,lo
+                    sublime y las emociones que nos despiertan.
+                </p>
+                <h5>Ejemplo:</h5>
+                <p>¿Que hace que una pintura sea hermosa?</p>
+                <br><br>
+
+                <h4>Lógica</h4>
+                <p>
+                    Estudia las reglas del razonamiento correcto, es el 
+                    arte del pensamiento para distinguir argumentos validos de
+                    las falacias.
+                </p>
+                <h5>Ejemplo:</h5>
+                <p>¿Cómo podemos saber si una conclusion se deriva de las razones que damos?</p>
+                <br><br><br>
+
+                <h3>¿Porqué son importantes las ramas de la filosofia??</h3>
+                <p>
+                    Se consideran importantes ya que ayudan a analizar
+                    diferentes problemas, desarrollar el pensamiento critico,
+                    comprender conocimientos propios y reflexionar sobre las desiciones 
+                    personales y sobre todo estudia de manera organizada las 
+                    grandes preguntas sobre la vida.
+                </p>
+                <br><br>
+                <h4>Conoce mas acerca de: </h4>
+                <div class="video-cajon">
+                        <video controls>
+                            <source src="{{ url_for('static',filename='ramas.png.mp4')}}" type="video/mp4">
+                        </video>
+                    </div>
+
+                    <!-- === ACTIVIDAD: Ramas de la filosofía === -->
+<div style="background:#fef4e8; padding:15px; border-radius:8px; margin-top:20px;">
+    <h4>📝 Actividad</h4>
+    
+    {% if act2 %}
+    <div id="resultado-filosofia-2">
+        <p><strong>Calificación: {{ nota2 }}/100</strong></p>
+
+        <p style="background:#e8f5e9; padding:12px; border-radius:8px; text-align:center; font-weight:bold;">
+        {{ mensaje }}
+        </p>
+
+        <p>1. Tu respuesta: {{ act2.p1[0] }} — {{ act2.p1[1] }}</p>
+        <p>2. Tu respuesta: {{ act2.p2[0] }} — {{ act2.p2[1] }}</p>
+        <a href="{{ url_for('actividad_ramas_filosofia') }}" style="color:#e67700;"><button>Volver a intentar</button></a>
+        </div>
+    {% else %}
+        <form action="{{ url_for('actividad_ramas_filosofia') }}" method="POST">
+            <p><strong>1.</strong> ¿Qué rama reflexiona sobre el bien y el mal?</p>
+            <label><input type="radio" name="p1" value="a" required> a) Estética</label><br>
+            <label><input type="radio" name="p1" value="b"> b) Epistemología</label><br>
+            <label><input type="radio" name="p1" value="c"> c) Ética</label><br>
+            <label><input type="radio" name="p1" value="d"> d) Metafísica</label><br><br>
+            
+            <p><strong>2.</strong> ¿Qué rama estudia las reglas del razonamiento?</p>
+            <label><input type="radio" name="p2" value="a" required> a) Metafísica</label><br>
+            <label><input type="radio" name="p2" value="b"> b) Lógica</label><br>
+            <label><input type="radio" name="p2" value="c"> c) Estética</label><br>
+            <label><input type="radio" name="p2" value="d"> d) Epistemología</label><br><br>
+            
+            <button type="submit" style="background:#e67700; color:white; border:none; padding:8px 16px; border-radius:4px; cursor:pointer;">✅ Calificar</button>
+        </form>
+    {% endif %}
+</div>
+
+                    </details>
+                </article>
+
+                <!--Tema tres-->
+                <article class="cajon-materia">
+                    <details {% if act3 %}open{% endif %}>
+                    
+                        <summary>
+                            <div class="imagen-cajon">
+                    <img src="{{ url_for('static',filename='filosofos.png')}}" alt="Filosofos">
+                            </div>
+                            <h3>Los Filósofos</h3>
+                            <span>Ver Información</span>
+                        </summary>
+                        <br><br>
+                        <div class="informacion-tema"></div>
+                
+                <p>Los filósofos son personas que se dedican a reflexionar, investigar y cuestionar aspectos 
+                    de la existencia, el conocimiento, la verdad, la justicia y el comportamiento humano. 
+                    Sus ideas han influido en la educación, la ciencia, la política y la manera en que se 
+                    comprende el mundo.
+                </p>
+                <br><br><br>
+                <h4>Filósofos mas importantes de la historia</h4>
+                <br><br>
+                <h5>Socrates (470-399 a.C)</h5>
+                <p>Fue uno de los filosofos mas importantes de la antigua
+                    Grecia.Enseñaba mediante preguntas para que las personas analizaran 
+                    sus ideas y descubrieran sus propios errores.
+                </p>
+                <h5>Aportación:</h5>
+                <p>
+                    Impulso el dialogo y la reflexion critica.
+                </p>
+                <br><br>
+                <h5>Platon (427-347 a.C)</h5>
+                <p>Fue un filosofo dicipulo de Socrates y fundador de la Academia
+                    de Atenas.Estudio temas como la justicia, el conocimiento y la politica.
+                </p>
+                <h5>Aportacion:</h5>
+                <p>Desarrollo la teoria de las ideas o formas e influyo en la educacion y la 
+                    filosofia occidental.
+                </p>
+                <br><br>
+                <h5>Aristoteles (384-322 a.C)</h5>
+                <p>Fue alumno de Platon y estudio la logica, la etica,la naturaleza
+                    y la polica.
+                </p>
+                <h5>Aportación</h5>
+                <p>Contribuyo al desarrollo de la logica y promovio
+                    el estudio de la realidad mediante la observacion y el razonamiento.
+                </p>
+                <br><br>
+                <h5>René Descartes (1596-1650)</h5>
+                <p>Fue un filósofo y matemático francés considerado uno de los fundadores de la filosofía moderna.
+                     Destacó la importancia de cuestionar las ideas para encontrar conocimientos seguros.</p>
+                <h5>Aportación:</h5>
+                <p>Desarrolló la duda metódica y defendió la importancia de la razón.</p>
+                <br><br>
+                <h5>Immanuel Kant (1724-1804)</h5>
+                <p>Fue un filósofo alemán que estudió el conocimiento, la libertad y la moral.
+                    Reflexionó sobre cómo debemos actuar y cómo podemos conocer la realidad.
+                </p>
+                <h5>Aportación:</h5>
+                <p> Desarrolló una influyente teoría del conocimiento y una filosofía moral basada en el deber.</p>
+                <br><br><br>
+                <h4>¿Por que son importantes?</h4>
+                <p>Estos cinco filósofos son fundamentales porque sus ideas influyeron en la manera en que entendemos el conocimiento,
+                 la verdad, la justicia y el comportamiento humano. Sus aportaciones siguen estudiándose en la actualidad y son una
+                 base importante de la filosofía occidental.</p>
+                 <br><br>
+                 <h4>Conoce mas acerca de: </h4>
+                 
+                <div class="video-cajon">
+                        <video controls>
+                            <source src="{{ url_for('static',filename='filo_importantes.png.mp4')}}" type="video/mp4">
+                        </video>
+                    </div>
+
+                    <!-- === ACTIVIDAD: Los filósofos === -->
+<div style="background:#e8fde8; padding:15px; border-radius:8px; margin-top:20px;">
+    <h4>📝 Actividad</h4>
+    
+    {% if act3 %}
+    <div id="resultado-filosofia-3">
+        <p><strong>Calificación: {{ nota3 }}/100</strong></p>
+
+        <p style="background:#e8f5e9; padding:12px; border-radius:8px; text-align:center; font-weight:bold;">
+        {{ mensaje }}
+        </p>
+
+        <p>1. Tu respuesta: {{ act3.p1[0] }} — {{ act3.p1[1] }}</p>
+        <p>2. Tu respuesta: {{ act3.p2[0] }} — {{ act3.p2[1] }}</p>
+        <a href="{{ url_for('actividad_filosofos') }}" style="color:#009933;"> <button>Volver a intentar</button></a>
+    </div>
+    {% else %}
+        <form action="{{ url_for('actividad_filosofos') }}" method="POST">
+            <p><strong>1.</strong> ¿Quién enseñaba mediante preguntas?</p>
+            <label><input type="radio" name="p1" value="a" required> a) Sócrates</label><br>
+            <label><input type="radio" name="p1" value="b"> b) Aristóteles</label><br>
+            <label><input type="radio" name="p1" value="c"> c) Descartes</label><br>
+            <label><input type="radio" name="p1" value="d"> d) Kant</label><br><br>
+            
+            <p><strong>2.</strong> ¿Quién fundó la Academia de Atenas?</p>
+            <label><input type="radio" name="p2" value="a" required> a) Aristóteles</label><br>
+            <label><input type="radio" name="p2" value="b"> b) Sócrates</label><br>
+            <label><input type="radio" name="p2" value="c"> c) Platón</label><br>
+            <label><input type="radio" name="p2" value="d"> d) Tales de Mileto</label><br><br>
+            
+            <button type="submit" style="background:#009933; color:white; border:none; padding:8px 16px; border-radius:4px; cursor:pointer;">✅ Calificar</button>
+        </form>
+    {% endif %}
+</div>
+                    </details>
+                </article>
+            </div>
+            <br>
+        </section>
+    </main>
+     <footer>
+        <p><strong>Contacto:</strong>Telefono:7262518090</p>
+        <p><strong>Correo:</strong>Plantel Cecytem Villa Victoria@soycecytem.mx</p>
+        <p>StudyVance 2026</p>
+    </footer>
+
+    <script>
+        function saludar_1() {
+     alert("¡Hola! Bienvenid@ a la materia de Matematicas");
+     window.location.href = "{{ url_for('matematicas') }}";
+        }
+    </script>
+    <script>
+         function saludar_2() {
+     alert("¡Hola! Bienvenid@ a la materia de Lengua y Comunicacion");
+     window.location.href = "{{ url_for('lenguaycomunicacion') }}";
+       }
+    </script>
+    <script>
+         function saludar_4() {
+     alert("¡Hola! Bienvenid@ a la materia de Ciencias Naturales");
+     window.location.href = "{{ url_for('cienciasnaturales') }}";
+       }
+    </script>
+   <script>
+    window.addEventListener("load", function () {
+
+        const resultado = "{{ mostrar_resultado|default('') }}";
+
+        if (resultado) {
+
+            const elemento = document.getElementById(resultado);
+
+            if (elemento) {
+                elemento.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+            }
+
+        }
+
+    });
+</script>
+
+</body>
+</html>
+
+
+                

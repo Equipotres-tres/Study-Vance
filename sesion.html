@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Iniciar Sesion - StudiVance</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='estilos.css')}}">
+</head>
+<body>
+    <header class="encabezado">
+        <div class="logo">
+            <img src="{{ url_for('static',filename='logo.png')}}" alt="Logo de la pagina">
+        </div>
+        <div class="titulos">
+            <h1>Bienvenido a StudyVance</h1>
+            <p>Ingresa tus datos para acceder al contenido</p>
+        </div>
+    </header>
+
+    <main class="formulario-sesion">
+        <div class="mensaje-exito"> {{ mensaje }} </div>
+        
+        {% if not session.numero_control %}
+        <form action="{{ url_for('registrar')}}" method="POST" class="form-registro">
+            <label>Numero de control:</label>
+            <input type="text" name="numero" placeholder="Solo números" required>
+
+            <label>Nombre completo:</label>
+            <input type="text" name="nombre" placeholder="Solo letras" required>
+
+            <label>Edad:</label>
+            <input type="number" name="edad" placeholder="Tu edad" required>
+
+            <label>Correo electrónico:</label>
+            <input type="text" name="correo" placeholder="ejemplo@email.com" required>
+
+            <label>Grupo:</label>
+            <input type="text" name="grupo" placeholder="Solo números" required>
+
+            <div>
+                <button type="submit" class="boton-enviar">Ingresar</button>
+                <a href="{{ url_for('verificar_usuario') }}" class="boton-sesion">Ya estoy registrado</a>
+            </div>
+        </form>
+        {% else %}
+        <div class="mensaje-exito">
+            <h3>¡Bienvenid@, {{ session.nombre }}!</h3>
+            <a href="{{ url_for('index') }}" class="boton-enviar"><button type="submit"> Entrar a la página →</button> </a>
+        </div>
+        {% endif %}
+    </main>
+</body>
+</html>
